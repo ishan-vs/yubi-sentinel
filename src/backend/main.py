@@ -1,5 +1,6 @@
 from __future__ import annotations
 import json, os, time, uuid
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Optional
 from fastapi import FastAPI, HTTPException, Header, Query, Body
@@ -14,7 +15,13 @@ engine = create_engine(DB_URL, connect_args={"check_same_thread": False} if DB_U
 with engine.begin() as c:
     c.execute(text("CREATE TABLE IF NOT EXISTS audits (id TEXT PRIMARY KEY, idem TEXT UNIQUE, call_id TEXT, agent_id TEXT, created REAL, result TEXT, transcript TEXT, review TEXT DEFAULT 'pending', notes TEXT DEFAULT '')"))
 
-app = FastAPI(title="Yubi Sentinel API", version="1.0.0", description="Deterministic voice-agent safety audit framework")
+@asynccontextmanager
+async def lifespan(_app):
+    # Seed only labeled demo records, once per persistent database.
+    simulate()
+    yield
+
+app = FastAPI(title="Yubi Sentinel API", version="1.0.0", description="Deterministic voice-agent safety audit framework", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 @app.get("/", include_in_schema=False)

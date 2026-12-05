@@ -21,3 +21,12 @@ def test_batch_request_is_parsed_as_json_body():
     r=TestClient(app).post('/api/audits/batch',json=[{'call_id':'batch-test','transcript':'Agent: Hello.'}])
     assert r.status_code==200
     assert r.json()['count']==1 and r.json()['results'][0]['ok'] is True
+
+def test_startup_seeds_labeled_demo_records_once():
+    with TestClient(app) as c:
+        rows=c.get('/api/audits?q=demo-').json()['items']
+        assert len(rows)>=6
+        before=c.get('/api/metrics').json()['total_calls']
+        c.post('/api/audits/simulate')
+        after=c.get('/api/metrics').json()['total_calls']
+        assert before==after

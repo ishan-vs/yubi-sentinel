@@ -8,7 +8,15 @@ Deterministic, explainable transcript auditing for **Problem 4 — AI Voice Agen
 
 ## Run
 
-Python 3.11+:
+One-command run (Docker Engine required; initializes SQLite and seeds labeled demo records automatically):
+
+```powershell
+docker compose up --build
+```
+
+Open http://127.0.0.1:8000. Startup seeds six labeled synthetic calls once; the UI's **Run demo simulation** button can add them again after deletion.
+
+For a local Python run (Python 3.11+):
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -16,7 +24,7 @@ $env:PYTHONPATH='.'
 python -m uvicorn src.backend.main:app --reload
 ```
 
-Open http://127.0.0.1:8000. Docker alternative (Docker Engine required): `docker compose up --build`; open the same address. API docs are at `/docs`, health at `/api/health`. The UI's **Run demo simulation** button seeds six labeled synthetic calls. The initial sample transcript can also be audited in Transcript Lab.
+API docs are at `/docs`, health at `/api/health`. The Transcript Lab also accepts pasted and uploaded transcripts.
 
 ## Features and API
 
@@ -33,7 +41,7 @@ Nonempty transcripts up to 200,000 characters are accepted; invalid sizes fail v
 
 ## Validation and benchmarks
 
-Run `python -m pytest` (install dev tools with `python -m pip install pytest httpx`) and `python tests/performance/benchmark.py 1000`. The benchmark is a policy-engine microbenchmark and reports local observed throughput and percentiles; it is not a full API/load test or a claim of 100,000-call production capacity. No labeled evaluation corpus is included, so precision/recall/F1 are not reported. Workload arithmetic: 100,000 calls/day averages 1.16 calls/s; a 10× burst factor implies 11.6/s. Actual transcript size and peak profile must be measured with deployment data. At higher scale, replace SQLite with PostgreSQL, add bounded async workers and queue backpressure, partition/expire transcript storage, and benchmark end-to-end.
+Runtime dependencies and transitive dependencies are pinned with hashes in `requirements.lock`, resolved for Python 3.12. Run `python -m pytest` (install dev tools with `python -m pip install pytest httpx`) and `python tests/performance/benchmark.py 1000`. The benchmark is a policy-engine microbenchmark and reports local observed throughput and percentiles; it is not a full API/load test or a claim of 100,000-call production capacity. No labeled evaluation corpus is included, so precision/recall/F1 are not reported. Workload arithmetic: 100,000 calls/day averages 1.16 calls/s; a 10× burst factor implies 11.6/s. Actual transcript size and peak profile must be measured with deployment data. At higher scale, replace SQLite with PostgreSQL, add bounded async workers and queue backpressure, partition/expire transcript storage, and benchmark end-to-end.
 
 ## Tests and security
 
@@ -41,4 +49,4 @@ Tests cover deterministic output, evidence offsets, disabled rules, customer spe
 
 ## Submission
 
-See `SUBMISSION.md`. Populate roll number, repository URL, and frozen commit SHA before submission. Do not report benchmark numbers until you run the script in the target environment.
+See `SUBMISSION.md`. Provide the final frozen commit SHA to the campus coordinator alongside the repository URL and candidate details.
