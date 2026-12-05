@@ -1,0 +1,8 @@
+services:
+  sentinel:
+    build: .
+    ports: ["8000:8000"]
+    volumes: ["sentinel_data:/app/data"]
+    environment: ["DATABASE_URL=sqlite:////app/data/yubi_sentinel.db"]
+volumes:
+  sentinel_data:
