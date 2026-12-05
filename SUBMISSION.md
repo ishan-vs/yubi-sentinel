@@ -3,7 +3,7 @@
 Candidate Name: Ishan Sharma  
 Institution & Roll Identifier: VIT Bhopal University | 23BCE11263  
 GitHub Repository Link: https://github.com/ishan-vs/yubi-sentinel  
-Target Commit Hash: 53002aa770a94b24fbb73b339430f16971190ddd
+Target Commit Hash: 78cb54a80de102a9ba95698f19c8df3f88c55b20
 
 ## 1. Problem Definition
 Continuously assess autonomous voice-agent transcripts for policy violations and safety breaches, with evidence that reviewers can verify. The prototype audits supplied transcripts; it is not connected to live telephony.
